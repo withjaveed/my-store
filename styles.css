@@ -1,0 +1,454 @@
+/* ================= General ================= */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fdfdfd;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ================= Header ================= */
+header {
+  background: #222;
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+header h1, .logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+header p, .tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  letter-spacing: 6px;
+  margin: 5px 0 15px 0;
+  font-weight: 300;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #007bff;
+}
+
+/* ================= Home Section ================= */
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  text-align: center;
+  padding: 20px;
+}
+
+.store-logo {
+  max-width: 200px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #007bff;
+  color: #fff;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+
+/* ================= Products Grid ================= */
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 20px 10px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  background: #fafafa;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.1rem;
+}
+
+.product-card p {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.product-card button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.product-card button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* ================= Cart ================= */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-details h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.item-details p {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.item-details button {
+  margin-right: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.item-details button:first-child {
+  background: #007bff;
+  color: white;
+}
+
+.item-details button:first-child:hover {
+  background: #0056b3;
+}
+
+.item-details button:last-child {
+  background: #dc3545;
+  color: white;
+}
+
+.item-details button:last-child:hover {
+  background: #a71d2a;
+}
+
+/* ================= Checkout Button ================= */
+.checkout-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.checkout-btn:hover:enabled {
+  background: #218838;
+}
+
+.checkout-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* ================= Footer ================= */
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  background: #f1f1f1;
+}
+
+/* ================= Snackbar ================= */
+#snackbar {
+  visibility: hidden;
+  min-width: 250px;
+  background: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 12px;
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+}
+#snackbar.show {
+  visibility: visible;
+  animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+@keyframes fadein {
+  from {bottom: 0; opacity: 0;}
+  to {bottom: 30px; opacity: 1;}
+}
+@keyframes fadeout {
+  from {bottom: 30px; opacity: 1;}
+  to {bottom: 0; opacity: 0;}
+}
+
+/* ================= Cart Count Badge ================= */
+#cart-count, #floating-cart-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: white;
+  background-color: red;
+  border-radius: 50%;
+  text-align: center;
+  vertical-align: top;
+  margin-left: 5px;
+}
+
+/* ================= Floating Cart Button ================= */
+#floating-cart {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #007bff;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+#floating-cart:hover {
+  transform: scale(1.1);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .product-card img {
+    height: 180px;
+  }
+  #floating-cart {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 20px;
+  }
+  h2, h3 {
+    font-size: 18px;
+  }
+  nav a {
+    display: block;
+    margin: 5px 0;
+  }
+  .product-card img {
+    height: 150px;
+  }
+  .product-card h3 {
+    font-size: 1rem;
+  }
+  .product-card p {
+    font-size: 0.9rem;
+  }
+}
+/* ================= Checkout Page ================= */
+.checkout-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.checkout-container h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.checkout-info-text {
+  text-align: center;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.checkout-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.checkout-form label {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border 0.2s;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus,
+.checkout-form select:focus {
+  border-color: #ff9800;
+  outline: none;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.checkout-btn {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px;
+  margin-top: 10px;
+}
+/* ================= Checkout Page ================= */
+.checkout-page {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.order-summary {
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.order-summary h3 {
+  margin-bottom: 15px;
+  color: #222;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+}
+
+.total-amount {
+  text-align: right;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+/* ================= Form Styles ================= */
+.checkout-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.checkout-form label {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border 0.2s;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus,
+.checkout-form select:focus {
+  border-color: #ff9800;
+  outline: none;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}

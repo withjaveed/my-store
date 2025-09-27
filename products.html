@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jack's Clothing Store - Products</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo-text">JACK’S</h1>
+    <p class="tagline">CLOTHING STORE</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Our Products</h2>
+    <div class="product-container">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <img src="./images:/product1.jpeg" alt="Oversized Hoodie">
+        <h3>Oversized Hoodie</h3>
+        <p>₹999</p>
+        <button onclick="addToCart('Oversized Hoodie', 999, './images/product1.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="./images:/product2.jpeg" alt="Casual T-Shirt">
+        <h3>Casual T-Shirt</h3>
+        <p>₹499</p>
+        <button onclick="addToCart('Casual T-Shirt', 499, './images/product2.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="./images:/product3.jpeg" alt="Denim Jacket">
+        <h3>Denim Jacket</h3>
+        <p>₹1499</p>
+        <button onclick="addToCart('Denim Jacket', 1499, './images/product3.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="./images:/product4.jpeg" alt="Formal Shirt">
+        <h3>Formal Shirt</h3>
+        <p>₹799</p>
+        <button onclick="addToCart('Formal Shirt', 799, './images/product4.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 5 -->
+      <div class="product-card">
+        <img src="./images:/product5.jpeg" alt="Slim Fit Jeans">
+        <h3>Slim Fit Jeans</h3>
+        <p>₹1299</p>
+        <button onclick="addToCart('Slim Fit Jeans', 1299, './images/product5.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 6 -->
+      <div class="product-card">
+        <img src="./images:/product6.jpeg" alt="Leather Jacket">
+        <h3>Leather Jacket</h3>
+        <p>₹2499</p>
+        <button onclick="addToCart('Leather Jacket', 2499, './images/product6.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 7 -->
+      <div class="product-card">
+        <img src="./images:/product7.jpeg" alt="Hooded Sweatshirt">
+        <h3>Hooded Sweatshirt</h3>
+        <p>₹899</p>
+        <button onclick="addToCart('Hooded Sweatshirt', 899, './images/product7.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 8 -->
+      <div class="product-card">
+        <img src="./images:/product1.jpeg" alt="Graphic Tee">
+        <h3>Graphic Tee</h3>
+        <p>₹599</p>
+        <button onclick="addToCart('Graphic Tee', 599, './images/product8.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 9 -->
+      <div class="product-card">
+        <img src="./images:/product4.jpeg" alt="Chinos Pants">
+        <h3>Chinos Pants</h3>
+        <p>₹1099</p>
+        <button onclick="addToCart('Chinos Pants', 1099, './images/product9.jpeg')">Add to Cart</button>
+      </div>
+      <!-- Product 10 -->
+      <div class="product-card">
+        <img src="./images:/product3.jpeg" alt="Winter Coat">
+        <h3>Winter Coat</h3>
+        <p>₹2999</p>
+        <button onclick="addToCart('Winter Coat', 2999, './images/product10.jpeg')">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Snackbar -->
+  <div id="snackbar"></div>
+
+  <!-- Floating Cart Button -->
+  <a href="cart.html" id="floating-cart">
+    🛒 <span id="floating-cart-count">0</span>
+  </a>
+
+  <footer>
+    <p>&copy; 2025 Jack's Clothing Store</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
